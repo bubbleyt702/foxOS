@@ -1,10 +1,15 @@
 name: Build FoxOS v0.1 PS4 PKG
 
 on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: foxos-v0.1-ps4-pkg
@@ -98,3 +103,17 @@ jobs:
           path: ${{ steps.package.outputs.pkg_path }}
           if-no-files-found: error
           retention-days: 30
+
+      - name: Create draft GitHub release for version tags
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: FoxOS v0.1
+          tag_name: ${{ github.ref_name }}
+          draft: true
+          generate_release_notes: true
+          files: FoxOS-v0.1.pkg
+          body: |
+            FoxOS v0.1 PS4 desktop preview.
+
+            This is a native PS4 homebrew desktop-shell preview, not a bootable Linux distribution or Linux installer. Test on compatible hardware before redistribution.
