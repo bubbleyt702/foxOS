@@ -35,6 +35,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for:
 
 A successful GitHub Actions build does not prove that an image boots on PS4 hardware. Runtime compatibility, GPU acceleration, input, audio, network and frame pacing must be tested on the target console.
 
+## FoxOS v0.1
+
+The first v0.1 implementation adds a non-destructive storage allocation planner for the future installer. It supports preset and custom GiB values, validates available capacity, and emits a JSON install plan. It does not yet create partitions, install a Linux image, or produce the final FoxOS PS4 PKG. See [foxos-installer/README.md](foxos-installer/README.md).
+
 ## License
 
 FoxOS-owned code is licensed under GNU GPL v3. See [LICENSE](LICENSE). Third-party software retains its own names, copyright notices and licenses.
