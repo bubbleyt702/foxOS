@@ -1,7 +1,7 @@
-# FoxOS project configuration
-APP_NAME ?= FoxOS
+# FoxOS v0.1 PS4 desktop-preview package configuration
+APP_NAME ?= FoxOS v0.1 Preview
 PKG_NAME ?= foxos
-VERSION ?= 01.00
+VERSION ?= 0.10
 TITLE_ID ?= FOX000001
 CONTENT_ID ?= IV0000-FOX000001_00-FOXOS000000000000
 PAID ?= 0x3800000000000011
