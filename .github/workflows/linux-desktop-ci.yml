@@ -1,0 +1,47 @@
+name: FoxOS Linux Desktop Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-desktop:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          set -euo pipefail
+          find scripts linux/psxitarch/openbox -type f -print0 | while IFS= read -r -d '' file; do
+            case "$file" in
+              *.sh|*/fox-start|*/fox-settings|*/fox-session|*/autostart)
+                bash -n "$file"
+                ;;
+            esac
+          done
+
+      - name: Validate Openbox XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("linux/psxitarch/openbox/rc.xml")
+          print("Openbox configuration XML is valid.")
+          PY
+
+      - name: Check session files
+        run: |
+          test -x scripts/fox-start
+          test -x scripts/fox-settings
+          test -x scripts/fox-session
+          test -x scripts/install-session.sh
+          grep -q 'launcher_item_app = @HOME@/.local/share/applications/fox-start.desktop' linux/psxitarch/tint2/tint2rc
+          grep -q 'sed "s|@HOME@|$HOME|g"' scripts/install-session.sh
+          grep -q 'openbox-session' scripts/fox-session
+          echo "FoxOS Linux desktop session files are present."
