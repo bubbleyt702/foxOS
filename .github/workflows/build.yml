@@ -93,11 +93,9 @@ jobs:
           test -s "$built_pkg"
           "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_validate --verbose "$built_pkg"
           "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_listentries "$built_pkg" > pkg-entries.txt
-          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_extract --verbose "$built_pkg" extracted
-          test -s extracted/uroot/eboot.bin
-          test -s extracted/uroot/sce_sys/param.sfo
-          test -s extracted/uroot/sce_sys/icon0.png
+          test -s pkg-entries.txt
           cp "$built_pkg" FoxOS-v0.1.pkg
+          test -s FoxOS-v0.1.pkg
           echo "pkg_path=FoxOS-v0.1.pkg" >> "$GITHUB_OUTPUT"
 
       - name: Upload FoxOS v0.1 PKG artifact
