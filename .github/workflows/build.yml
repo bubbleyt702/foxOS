@@ -1,15 +1,13 @@
-name: Build FoxOS
+name: Build legacy FoxOS PS4 homebrew prototype
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: foxos-build
+  group: foxos-legacy-ps4-build
   cancel-in-progress: false
 
 jobs:
@@ -76,7 +74,7 @@ jobs:
           cp "$libc" sce_module/libc.prx
           cp "$fios" sce_module/libSceFios2.prx
 
-      - name: Build and validate PKG
+      - name: Build and validate legacy PS4 PKG
         id: package
         run: |
           clangxx="$(find "$OO_PS4_TOOLCHAIN" -type f -name clang++ -print -quit)"
@@ -92,10 +90,10 @@ jobs:
           test -s extracted/uroot/sce_sys/icon0.png
           echo "pkg_path=$pkg" >> "$GITHUB_OUTPUT"
 
-      - name: Upload FoxOS PKG
+      - name: Upload legacy PS4 PKG
         uses: actions/upload-artifact@v4
         with:
-          name: FoxOS-PS4-PKG
+          name: FoxOS-Legacy-PS4-PKG
           path: ${{ steps.package.outputs.pkg_path }}
           if-no-files-found: error
           retention-days: 7
