@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v rofi >/dev/null 2>&1; then
+    command -v xmessage >/dev/null 2>&1 && xmessage "FoxOS Settings needs Rofi."
+    exit 1
+fi
+
+declare -A actions=(
+  ["Appearance"]="lxappearance"
+  ["Display"]="arandr"
+  ["Keyboard"]="xfce4-keyboard-settings"
+  ["Mouse and touchpad"]="xfce4-mouse-settings"
+  ["Sound"]="pavucontrol"
+  ["Network"]="nm-connection-editor"
+  ["System monitor"]="xfce4-taskmanager"
+  ["Desktop settings"]="xfce4-settings-manager"
+)
+
+choices=()
+for label in "${!actions[@]}"; do
+    command_name="${actions[$label]}"
+    if command -v "$command_name" >/dev/null 2>&1; then
+        choices+=("$label")
+    fi
+done
+
+if (("${#choices[@]}" == 0)); then
+    xmessage "No supported settings tools are installed yet."
+    exit 1
+fi
+
+selected="$(printf '%s\n' "${choices[@]}" | sort | rofi -dmenu -i -p "FoxOS Settings")" || exit 0
+[ -n "$selected" ] || exit 0
+exec "${actions[$selected]}"
