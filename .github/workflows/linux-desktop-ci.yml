@@ -35,13 +35,18 @@ jobs:
           print("Openbox configuration XML is valid.")
           PY
 
-      - name: Check session files
+      - name: Smoke-test the user installer
         run: |
-          test -f scripts/fox-start
-          test -f scripts/fox-settings
-          test -f scripts/fox-session
-          test -f scripts/install-session.sh
-          grep -q 'launcher_item_app = @HOME@/.local/share/applications/fox-start.desktop' linux/psxitarch/tint2/tint2rc
-          grep -q 'sed "s|@HOME@|$HOME|g"' scripts/install-session.sh
-          grep -q 'openbox-session' scripts/fox-session
-          echo "FoxOS Linux desktop session files are present."
+          set -euo pipefail
+          TEST_HOME="$(mktemp -d)"
+          HOME="$TEST_HOME" bash scripts/install-session.sh
+          test -x "$TEST_HOME/.local/bin/fox-start"
+          test -x "$TEST_HOME/.local/bin/fox-settings"
+          test -x "$TEST_HOME/.local/bin/fox-session"
+          test -f "$TEST_HOME/.config/openbox/rc.xml"
+          test -f "$TEST_HOME/.config/openbox/autostart"
+          test -f "$TEST_HOME/.config/tint2/tint2rc"
+          grep -q "$TEST_HOME/.local/share/applications/fox-start.desktop" "$TEST_HOME/.config/tint2/tint2rc"
+          test -f "$TEST_HOME/.local/share/applications/foxos-pcmanfm.desktop"
+          rm -rf "$TEST_HOME"
+          echo "FoxOS session installer smoke test passed."
