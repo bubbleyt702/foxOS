@@ -67,9 +67,8 @@ Required commands: openbox-session, tint2, rofi, pcmanfm.
 Optional integrations: picom, feh, lxappearance, arandr, xfce4-settings,
 pavucontrol, nm-connection-editor and xfce4-taskmanager.
 
-Add ~/.local/bin to PATH if it is not already present.
-Start the session from an X session with:
-  ~/.local/bin/fox-session
+Start the session from a TTY after exiting the current desktop:
+  startx "$HOME/.local/bin/fox-session"
 
 Your existing Openbox/tint2 configuration was backed up when applicable
 using the .foxos-backup suffix. This installer does not change .xinitrc,
