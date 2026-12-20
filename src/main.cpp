@@ -175,7 +175,15 @@ int main(int, char**) {
             }
             if(event.type==SDL_MOUSEBUTTONDOWN && event.button.button==SDL_BUTTON_LEFT) {
                 int mx=0,my=0; SDL_GetMouseState(&mx,&my);
-                SDL_RenderWindowToLogical(renderer,mx,my,&mx,&my);
+                // SDL_RenderWindowToLogical is not available in the SDL2 PS4 port.
+                // Convert window coordinates to the renderer's logical 1280x720 space.
+                int windowW=0, windowH=0, logicalW=SCREEN_W, logicalH=SCREEN_H;
+                SDL_GetWindowSize(window,&windowW,&windowH);
+                SDL_RenderGetLogicalSize(renderer,&logicalW,&logicalH);
+                if(windowW>0 && windowH>0) {
+                    mx = mx * logicalW / windowW;
+                    my = my * logicalH / windowH;
+                }
                 if(my>SCREEN_H-TASKBAR_H && mx>SCREEN_W/2-110 && mx<SCREEN_W/2-55) menu=!menu;
                 else if(menu && mx>SCREEN_W/2-240 && mx<SCREEN_W/2+240 && my>=265 && my<580) {
                     selected=(my-265)/105; if(selected>2) selected=2;
