@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <keyboard>
+    <keybind key="W-d"><action name="Execute"><command>fox-start</command></action></keybind>
+    <keybind key="W-e"><action name="Execute"><command>pcmanfm</command></action></keybind>
+    <keybind key="W-s"><action name="Execute"><command>fox-settings</command></action></keybind>
+    <keybind key="W-r"><action name="Execute"><command>xterm</command></action></keybind>
+    <keybind key="W-l"><action name="Execute"><command>loginctl lock-session</command></action></keybind>
+    <keybind key="A-F4"><action name="Close"/></keybind>
+    <keybind key="W-F4"><action name="Close"/></keybind>
+    <keybind key="W-F10"><action name="ToggleMaximize"/></keybind>
+    <keybind key="W-Right"><action name="MoveToEdge"><direction>east</direction></action></keybind>
+    <keybind key="W-Left"><action name="MoveToEdge"><direction>west</direction></action></keybind>
+    <keybind key="W-Up"><action name="Maximize"/></keybind>
+    <keybind key="W-Down"><action name="Unmaximize"/></keybind>
+  </keyboard>
+  <mouse>
+    <dragThreshold>8</dragThreshold>
+    <doubleClickTime>300</doubleClickTime>
+  </mouse>
+  <applications>
+    <application class="*">
+      <decor>yes</decor>
+      <focus>yes</focus>
+    </application>
+  </applications>
+</openbox_config>
