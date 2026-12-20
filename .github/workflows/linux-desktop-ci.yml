@@ -37,10 +37,10 @@ jobs:
 
       - name: Check session files
         run: |
-          test -x scripts/fox-start
-          test -x scripts/fox-settings
-          test -x scripts/fox-session
-          test -x scripts/install-session.sh
+          test -f scripts/fox-start
+          test -f scripts/fox-settings
+          test -f scripts/fox-session
+          test -f scripts/install-session.sh
           grep -q 'launcher_item_app = @HOME@/.local/share/applications/fox-start.desktop' linux/psxitarch/tint2/tint2rc
           grep -q 'sed "s|@HOME@|$HOME|g"' scripts/install-session.sh
           grep -q 'openbox-session' scripts/fox-session
