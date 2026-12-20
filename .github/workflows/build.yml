@@ -28,7 +28,8 @@ jobs:
             ~/oo
             oo.tar.gz
             SDL2.tar.gz
-          key: foxos-oo054-sdl10-v1
+            libssl1.1.deb
+          key: foxos-oo054-sdl10-libssl11-v2
 
       - name: Install dependencies
         run: |
@@ -37,7 +38,9 @@ jobs:
 
       - name: Install libssl1.1
         run: |
-          curl -fL --retry 3 https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.24_amd64.deb -o libssl1.1.deb
+          if [ ! -s libssl1.1.deb ]; then
+            curl -fL --retry 3 https://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2.24_amd64.deb -o libssl1.1.deb
+          fi
           sudo dpkg -i libssl1.1.deb
 
       - name: Download OpenOrbis v0.5.4
