@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if ! command -v rofi >/dev/null 2>&1; then
+    command -v xmessage >/dev/null 2>&1 && xmessage "FoxOS needs Rofi installed for the application launcher."
+    exit 1
+fi
+exec rofi -show drun -display-drun "Applications" -matching fuzzy -sort -sorting-method levenshtein
