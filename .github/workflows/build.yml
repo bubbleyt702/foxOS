@@ -1,4 +1,4 @@
-name: Build legacy FoxOS PS4 homebrew prototype
+name: Build FoxOS v0.1 PS4 PKG
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: foxos-legacy-ps4-build
+  group: foxos-v0.1-ps4-pkg
   cancel-in-progress: false
 
 jobs:
@@ -74,26 +74,27 @@ jobs:
           cp "$libc" sce_module/libc.prx
           cp "$fios" sce_module/libSceFios2.prx
 
-      - name: Build and validate legacy PS4 PKG
+      - name: Build and validate FoxOS v0.1 PKG
         id: package
         run: |
           clangxx="$(find "$OO_PS4_TOOLCHAIN" -type f -name clang++ -print -quit)"
           lld="$(find "$OO_PS4_TOOLCHAIN" -type f -name ld.lld -print -quit)"
           make CC=clang CXX="${clangxx:-clang++}" LD="${lld:-ld.lld}"
-          pkg="foxos-$(make -s print-version).pkg"
-          test -s "$pkg"
-          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_validate --verbose "$pkg"
-          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_listentries "$pkg" > pkg-entries.txt
-          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_extract --verbose "$pkg" extracted
+          built_pkg="foxos-$(make -s print-version).pkg"
+          test -s "$built_pkg"
+          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_validate --verbose "$built_pkg"
+          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_listentries "$built_pkg" > pkg-entries.txt
+          "$OO_PS4_TOOLCHAIN/bin/linux/PkgTool.Core" pkg_extract --verbose "$built_pkg" extracted
           test -s extracted/uroot/eboot.bin
           test -s extracted/uroot/sce_sys/param.sfo
           test -s extracted/uroot/sce_sys/icon0.png
-          echo "pkg_path=$pkg" >> "$GITHUB_OUTPUT"
+          cp "$built_pkg" FoxOS-v0.1.pkg
+          echo "pkg_path=FoxOS-v0.1.pkg" >> "$GITHUB_OUTPUT"
 
-      - name: Upload legacy PS4 PKG
+      - name: Upload FoxOS v0.1 PKG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FoxOS-Legacy-PS4-PKG
+          name: FoxOS-v0.1-PS4-PKG
           path: ${{ steps.package.outputs.pkg_path }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
