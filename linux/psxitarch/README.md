@@ -5,7 +5,7 @@ This is the first Linux desktop-session implementation. It layers a lightweight 
 ## Candidate dependencies
 
 Required:
-- Xorg session already working
+- Xorg and xorg-xinit
 - Openbox
 - tint2
 - Rofi
@@ -33,11 +33,15 @@ bash scripts/install-session.sh
 
 The installer copies the session scripts and Openbox/tint2 configuration into the current user's home directory. Existing Openbox/tint2 configuration is backed up with a `.foxos-backup` suffix. It deliberately does not edit `.xinitrc`, login-manager settings, boot files, kernel, initramfs or installed packages.
 
-Ensure `$HOME/.local/bin` is in `PATH`, then start from an existing Xorg session:
+## Start FoxOS
+
+Exit the current desktop session to a TTY, then start a new X session:
 
 ```sh
-$HOME/.local/bin/fox-session
+startx "$HOME/.local/bin/fox-session"
 ```
+
+The FoxOS session adds `~/.local/bin` to its own PATH. It does not permanently change your shell profile.
 
 Use Super+D for the application launcher, Super+E for PCManFM and Super+S for the settings hub. Alt+F4 closes the focused window. The panel is provided by tint2 and the window manager by Openbox.
 
