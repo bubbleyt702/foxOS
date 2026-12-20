@@ -15,14 +15,13 @@ panel_focused = 1
 panel_urgent_blink = 1
 panel_opacity = 96
 panel_window_name = FoxOS Panel
-panel_window_name = tint2
 
 launcher_icon_size = 26
 launcher_padding = 6 4 6
 launcher_background_id = 0
 launcher_icon_theme = Papirus
-launcher_item_app = /usr/share/applications/fox-start.desktop
-launcher_item_app = /usr/share/applications/pcmanfm.desktop
+launcher_item_app = @HOME@/.local/share/applications/fox-start.desktop
+launcher_item_app = @HOME@/.local/share/applications/foxos-pcmanfm.desktop
 
 taskbar_mode = single_desktop
 taskbar_padding = 4 2 4
@@ -65,7 +64,14 @@ tooltip_hide_timeout = 0.1
 tooltip_background_id = 2
 tooltip_font = Sans 9
 
+# Background 1: translucent taskbar.
 rounded = 12
 border_width = 1
-border_color = #7892b8 35
 background_color = #111c2b 94
+border_color = #7892b8 35
+
+# Background 2: active task.
+rounded = 8
+border_width = 1
+background_color = #315782 95
+border_color = #9bbde4 55
