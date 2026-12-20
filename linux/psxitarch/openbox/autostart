@@ -1,6 +1,6 @@
 # FoxOS session autostart. Keep optional services optional.
 command -v tint2 >/dev/null 2>&1 && tint2 &
-if command -v picom >/dev/null 2>&1; then
+if [ "${FOXOS_ENABLE_PICOM:-0}" = "1" ] && command -v picom >/dev/null 2>&1; then
     picom --backend glx --vsync &
 fi
 if command -v feh >/dev/null 2>&1 && [ -f "$HOME/.config/foxos/wallpaper" ]; then
