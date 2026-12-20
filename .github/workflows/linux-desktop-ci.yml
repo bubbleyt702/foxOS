@@ -27,6 +27,13 @@ jobs:
             esac
           done
 
+      - name: Test FoxOS v0.1 storage planner
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -v
+          plan="$(python3 scripts/foxos-install-plan.py --available-gib 200 --size-gib 69)"
+          python3 -c 'import json,sys; p=json.load(sys.stdin); assert p["allocation_gib"] == 69 and p["remaining_gib"] == 131 and p["storage_modified"] is False' <<< "$plan"
+
       - name: Validate Openbox XML
         run: |
           python3 - <<'PY'
