@@ -23,7 +23,7 @@ install -m 755 "$ROOT/scripts/fox-settings" "$BIN/fox-settings"
 install -m 755 "$ROOT/scripts/fox-session" "$BIN/fox-session"
 install -m 644 "$ROOT/linux/psxitarch/openbox/rc.xml" "$CONFIG/openbox/rc.xml"
 install -m 755 "$ROOT/linux/psxitarch/openbox/autostart" "$CONFIG/openbox/autostart"
-install -m 644 "$ROOT/linux/psxitarch/tint2/tint2rc" "$CONFIG/tint2/tint2rc"
+sed "s|@HOME@|$HOME|g" "$ROOT/linux/psxitarch/tint2/tint2rc" > "$CONFIG/tint2/tint2rc"
 
 cat > "$DATA/fox-start.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -47,7 +47,18 @@ Terminal=false
 Categories=Settings;
 DESKTOP
 
-chmod 644 "$DATA/fox-start.desktop" "$DATA/fox-settings.desktop"
+cat > "$DATA/foxos-pcmanfm.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=PCManFM
+Comment=Browse files and folders
+Exec=pcmanfm
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
+DESKTOP
+
+chmod 644 "$DATA/fox-start.desktop" "$DATA/fox-settings.desktop" "$DATA/foxos-pcmanfm.desktop"
 
 cat <<'MESSAGE'
 FoxOS session files installed.
