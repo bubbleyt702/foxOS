@@ -1,0 +1,43 @@
+name: Build FoxOS Debian userspace
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "feature/debian-rootfs-foundation"
+    paths:
+      - "distributions/debian/**"
+      - "scripts/build-debian-rootfs.sh"
+      - ".github/workflows/debian-rootfs.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foxos-debian-rootfs
+  cancel-in-progress: false
+
+jobs:
+  build-debian-rootfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout FoxOS
+        uses: actions/checkout@v4
+
+      - name: Install debootstrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap ca-certificates xz-utils
+
+      - name: Build Debian userspace
+        run: |
+          sudo bash scripts/build-debian-rootfs.sh "$GITHUB_WORKSPACE/build/debian-rootfs"
+
+      - name: Upload Debian userspace artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FoxOS-Debian-Trixie-amd64-userspace
+          path: build/FoxOS-Debian-rootfs-trixie-amd64.tar.xz
+          if-no-files-found: error
+          retention-days: 14
